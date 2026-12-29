@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenSolarBR — Planejador solar</title>
+<meta name="description" content="Calculadora aberta para comparar propostas de energia solar residencial no Brasil.">
+<style>
+:root{color-scheme:light;--ink:#18322a;--muted:#52665d;--line:#dce4de;--green:#17684a;--pale:#eef5ed;--gold:#edbd52;--paper:#f7f8f5;--white:#fff;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}button,input{font:inherit}button{cursor:pointer}a{color:var(--green)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #b77b00;outline-offset:3px}header{background:#fff;border-bottom:1px solid var(--line)}.shell{max-width:1120px;margin:auto;padding:0 24px}.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;letter-spacing:-.7px}.sun{width:31px;height:31px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:#263e2b;font-size:20px}.nav a{font-size:14px;text-decoration:none;font-weight:700}.intro{padding:46px 0 26px;max-width:790px}h1{font-size:clamp(32px,5vw,52px);font-weight:760;line-height:1.05;letter-spacing:-2px;margin:0 0 15px}h2{font-size:21px;margin:0 0 16px;letter-spacing:-.4px}h3{font-size:17px;margin:0 0 12px}p{margin:0 0 12px}small,.sub,.helper{color:var(--muted)}.intro p{font-size:17px;max-width:670px;color:var(--muted)}.grid{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start}.card{border:1px solid var(--line);background:#fff;border-radius:18px;padding:23px;box-shadow:0 2px 5px #18322a05}.field{display:block;margin:0 0 15px}.field span{display:block;font-size:14px;font-weight:650;margin:0 0 5px}input{width:100%;min-width:0;border:1px solid #b8c7bd;border-radius:9px;background:#fff;color:var(--ink);padding:11px 12px;font-variant-numeric:tabular-nums}input:invalid{border-color:#a53629}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.helper{display:block;font-size:12px;margin-top:5px}.proposal{display:grid;grid-template-columns:1fr 1fr;gap:14px}.proposal>fieldset{margin:0;padding:15px;min-width:0;border:1px solid var(--line);border-radius:13px}legend{font-size:15px;font-weight:750;padding:0 7px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}button{border:1px solid var(--line);border-radius:9px;padding:11px 14px;background:#fff;color:var(--green);font-weight:680}button.primary{background:var(--green);border-color:var(--green);color:#fff}button:hover{filter:brightness(.96)}button:disabled{cursor:not-allowed;opacity:.5}.hero{background:var(--green);color:white;border-radius:18px;padding:24px;margin-bottom:20px}.hero .sub{color:#c1e3d1}.hero .huge{font-size:38px;font-weight:750;letter-spacing:-1.3px;line-height:1.1;margin:7px 0}.hero strong{color:#ffe3a1}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}.metrics>div{border-top:1px solid #ffffff45;padding-top:12px}.metrics small{color:#d5ede0;display:block}.metrics b{font-size:20px}.results{margin-top:18px}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:350px;font-size:14px}tr:not(:last-child){border-bottom:1px solid var(--line)}th,td{text-align:right;padding:11px 6px;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left;color:var(--muted);font-weight:500}th{font-weight:750}.chart{margin:16px 0 20px;display:grid;gap:13px}.bar-title{font-size:13px;display:flex;justify-content:space-between;gap:8px;margin-bottom:5px}.track{height:13px;border-radius:20px;background:var(--pale);overflow:hidden}.fill{height:100%;width:0%;background:var(--green);border-radius:20px;transition:width .2s}.fill.b{background:#94a957}.fill.target{background:#c6a04d}.note{background:var(--pale);border-radius:12px;padding:15px;font-size:14px;margin:17px 0 0}.error{border:1px solid #b54c3f;background:#fff3f1;color:#842d24;padding:12px;border-radius:10px;margin-top:14px}.footer{padding:28px 0 45px;color:var(--muted);font-size:13px}.footer p{max-width:800px}.footer details{margin-top:15px;border-top:1px solid var(--line);padding-top:15px}.footer summary{font-weight:700;cursor:pointer}.footer ul{padding-left:21px}.footer a{overflow-wrap:anywhere}#status{min-height:1.4em;color:var(--muted);font-size:12px;margin-top:8px}.visually-hidden{position:absolute!important;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.shell{padding:0 16px}.intro{padding:32px 0 18px}.card{padding:17px}.hero{padding:20px}}@media(max-width:390px){.proposal,.pair,.metrics{grid-template-columns:1fr}.nav{height:60px}.brand{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="shell nav"><div class="brand"><span class="sun" aria-hidden="true">✳</span>OpenSolarBR</div><a href="#metodologia">Como calculamos</a></div></header>
+<main class="shell">
+<section class="intro"><h1>Compare suas propostas de energia solar.</h1><p>Use seu consumo e os orçamentos recebidos para entender o tamanho do sistema, a geração provável e o retorno estimado. Sem cadastro ou envio de dados.</p></section>
+<div class="grid">
+<div>
+<form id="planner" class="card">
+<h2>Seu consumo e localização</h2>
+<p class="sub">Valores iniciais ilustrativos. Substitua pelos dados da sua casa.</p>
+<div class="pair">
+<label class="field"><span>Consumo médio (kWh/mês)</span><input id="consumption" type="number" min="1" max="100000" step="any" value="450" required></label>
+<label class="field"><span>Valor evitado (R$/kWh)</span><input id="rate" type="number" min="0" max="20" step="any" value="0.80" required><small class="helper">Economia efetiva por kWh aproveitado, não necessariamente a tarifa cheia.</small></label>
+<label class="field"><span>Sol pleno (h/dia)</span><input id="sun" type="number" min="0.1" max="12" step="any" value="5" required><small class="helper">Consulte a irradiação local no <a href="https://cresesb.cepel.br/index.php?section=sundata" target="_blank" rel="noopener">SunData</a>.</small></label>
+<label class="field"><span>Desempenho global (%)</span><input id="performance" type="number" min="1" max="100" step="any" value="80" required><small class="helper">Inclui perdas estimadas do sistema.</small></label>
+</div>
+<label class="field"><span>Consumo não compensável (kWh/mês, equivalente)</span><input id="uncompensated" type="number" min="0" max="100000" step="any" value="50" required><small class="helper">Hipótese de planejamento para custos mínimos ou consumo não abatido. Ajuste com sua distribuidora; não é uma simulação de faturamento.</small></label>
+<h2>Orçamentos</h2>
+<div class="proposal">
+<fieldset><legend>Proposta A</legend>
+<label class="field"><span>Painéis (quantidade)</span><input id="aCount" type="number" min="1" max="10000" step="1" value="8" required></label>
+<label class="field"><span>Potência unitária (Wp)</span><input id="aWatts" type="number" min="1" max="2000" step="any" value="550" required></label>
+<label class="field"><span>Instalação total (R$)</span><input id="aPrice" type="number" min="1" max="100000000" step="any" value="18000" required></label>
+<label class="field"><span>Manutenção anual (R$)</span><input id="aMaintenance" type="number" min="0" max="10000000" step="any" value="200" required></label>
+</fieldset>
+<fieldset><legend>Proposta B</legend>
+<label class="field"><span>Painéis (quantidade)</span><input id="bCount" type="number" min="1" max="10000" step="1" value="10" required></label>
+<label class="field"><span>Potência unitária (Wp)</span><input id="bWatts" type="number" min="1" max="2000" step="any" value="450" required></label>
+<label class="field"><span>Instalação total (R$)</span><input id="bPrice" type="number" min="1" max="100000000" step="any" value="20500" required></label>
+<label class="field"><span>Manutenção anual (R$)</span><input id="bMaintenance" type="number" min="0" max="10000000" step="any" value="250" required></label>
+</fieldset>
+</div>
+<div class="actions"><button class="primary" type="submit">Calcular</button><button type="reset">Restaurar exemplo</button></div>
+<div id="error" class="error" role="alert" hidden></div>
+</form>
+</div>
+<section aria-label="Resultados da simulação">
+<div class="hero">
+<div class="sub">Potência para compensar o consumo estimado</div><div class="huge" id="recommended">—</div>
+<p id="recommendedText">—</p>
+<div class="metrics"><div><small>Consumo estimado compensável</small><b id="target">—</b></div><div><small>Produção por kWp instalado</small><b id="yield">—</b></div></div>
+</div>
+<div class="card">
+<h2>Comparação de propostas</h2>
+<h3>Geração em um mês médio</h3>
+<div class="chart">
+<div><div class="bar-title"><span>Meta de compensação</span><strong id="targetBar">—</strong></div><div class="track"><div id="barTarget" class="fill target"></div></div></div>
+<div><div class="bar-title"><span>Proposta A</span><strong id="generationA">—</strong></div><div class="track"><div id="barA" class="fill"></div></div></div>
+<div><div class="bar-title"><span>Proposta B</span><strong id="generationB">—</strong></div><div class="track"><div id="barB" class="fill b"></div></div></div>
+</div>
+<div class="table-scroll"><table><caption class="visually-hidden">Resultados estimados por proposta</caption><thead><tr><th scope="col">Indicador</th><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="note" id="insight" role="status">—</div>
+<div class="actions"><button id="export" type="button">Exportar CSV</button></div>
+<div id="status" role="status"></div>
+</div>
+</section>
+</div>
+<footer class="footer" id="metodologia">
+<h2>Metodologia e limites</h2>
+<p>Esta é uma estimativa educacional para sistemas residenciais conectados à rede. Não é uma previsão de fatura, projeto elétrico, recomendação de compra ou garantia de retorno. Peça avaliação de um profissional habilitado e confirme as regras da sua distribuidora.</p>
+<details open><summary>Fórmulas e fontes</summary><ul>
+<li>Geração mensal média = potência instalada (kWp) × horas de sol pleno médias por dia × 365/12 × desempenho global.</li>
+<li>Energia aproveitada = menor valor entre geração mensal e consumo estimado compensável. Excedentes não têm valor monetário neste modelo.</li>
+<li>Economia líquida anual = energia aproveitada × valor evitado por kWh × 12 − manutenção anual.</li>
+<li>Retorno simples = preço instalado ÷ economia líquida anual positiva. Não considera financiamento, inflação, sazonalidade, degradação, substituição de inversor ou valor do dinheiro no tempo.</li>
+<li>Dados de irradiação: <a href="https://cresesb.cepel.br/index.php?section=sundata" target="_blank" rel="noopener">CRESESB/CEPEL — SunData</a>. Contexto técnico: <a href="https://cresesb.cepel.br/publicacoes/download/Manual_de_Engenharia_FV_2014.pdf" target="_blank" rel="noopener">Manual de Engenharia para Sistemas Fotovoltaicos</a>.</li>
+<li>Regras e compensação de energia: <a href="https://www.gov.br/aneel/pt-br/assuntos/geracao-distribuida" target="_blank" rel="noopener">ANEEL — Micro e Minigeração Distribuída</a>. Custos mínimos, cobranças de rede, impostos e créditos dependem do enquadramento e da distribuidora.</li>
+</ul></details>
+<p>Projeto independente de código aberto em estágio inicial. Licença MIT. Nenhum vínculo com fabricantes ou instaladores.</p>
+</footer>
+</main>
+<script id="solar-core">
+(function(root){
+'use strict';
+const DAYS_PER_MONTH=365/12;
+function validate(n,name,min,max,integer=false){
+ if(!Number.isFinite(n)||n<min||n>max||(integer&&!Number.isInteger(n)))throw new RangeError(name+' precisa ser um número válido entre '+min+' e '+max+'.');
+}
+function model(common,proposal){
+ const {consumption,rate,sun,performance,uncompensated}=common;
+ validate(consumption,'Consumo',1,100000);validate(rate,'Valor evitado',0,20);validate(sun,'Sol pleno',0.1,12);validate(performance,'Desempenho',1,100);validate(uncompensated,'Consumo não compensável',0,100000);
+ const {count,watts,price,maintenance}=proposal;
+ validate(count,'Quantidade de painéis',1,10000,true);validate(watts,'Potência unitária',1,2000);validate(price,'Preço total',1,100000000);validate(maintenance,'Manutenção',0,10000000);
+ const target=Math.max(consumption-uncompensated,0);
+ const yieldPerKwp=sun*DAYS_PER_MONTH*performance/100;
+ const recommendedKwp=target/yieldPerKwp;
+ const recommendedPanels=Math.max(0,Math.ceil(recommendedKwp*1000/watts-1e-10));
+ const kwp=count*watts/1000;
+ const generation=kwp*yieldPerKwp;
+ const credited=Math.min(generation,target);
+ const surplus=Math.max(generation-target,0);
+ const grossMonthly=credited*rate;
+ const netAnnual=grossMonthly*12-maintenance;
+ const payback=netAnnual>0?price/netAnnual:null;
+ return {target,yieldPerKwp,recommendedKwp,recommendedPanels,kwp,generation,credited,surplus,grossMonthly,netAnnual,payback,costPerKwp:price/kwp,coverage:consumption?Math.min(generation/consumption*100,100):0};
+}
+root.OpenSolar=Object.freeze({model,DAYS_PER_MONTH});
+})(globalThis);
+</script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),form=$('planner'), num=id=>$(id).valueAsNumber;
+const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const fmt=(n,d=0)=>n.toLocaleString('pt-BR',{maximumFractionDigits:d,minimumFractionDigits:d});
+const kwh=n=>fmt(n)+' kWh';const kwp=n=>fmt(n,2)+' kWp';const years=n=>n===null?'Sem retorno estimado':fmt(n,1)+' anos';
+const capture=prefix=>({count:num(prefix+'Count'),watts:num(prefix+'Watts'),price:num(prefix+'Price'),maintenance:num(prefix+'Maintenance')});
+let latest=null;
+function compare(){
+ if(!form.checkValidity()){latest=null;$('export').disabled=true;$('error').textContent='Revise os campos destacados. Os resultados anteriores ficam visíveis até a correção.';$('error').hidden=false;return;}
+ try{
+ const common={consumption:num('consumption'),rate:num('rate'),sun:num('sun'),performance:num('performance'),uncompensated:num('uncompensated')},a=capture('a'),b=capture('b');
+ const A=OpenSolar.model(common,a),B=OpenSolar.model(common,b);
+ latest={common,a,b,A,B};
+ $('error').hidden=true;$('export').disabled=false;$('status').textContent='';
+ $('recommended').textContent=kwp(A.recommendedKwp);
+ $('recommendedText').textContent=A.target===0?'Nenhum consumo compensável nas hipóteses atuais.':'Equivalente a '+fmt(A.recommendedPanels)+' painéis de '+fmt(a.watts)+' Wp (A) ou '+fmt(B.recommendedPanels)+' de '+fmt(b.watts)+' Wp (B).';
+ $('target').textContent=kwh(A.target)+'/mês';$('yield').textContent=kwh(A.yieldPerKwp)+'/mês';
+ $('targetBar').textContent=kwh(A.target);$('generationA').textContent=kwh(A.generation);$('generationB').textContent=kwh(B.generation);
+ const scale=Math.max(A.target,A.generation,B.generation,1);
+ for(const [id,v] of [['barTarget',A.target],['barA',A.generation],['barB',B.generation]])$(id).style.width=(v/scale*100)+'%';
+ const rows=[['Potência instalada',kwp(A.kwp),kwp(B.kwp)],['Energia aproveitada/mês',kwh(A.credited),kwh(B.credited)],['Excedente sem valor/mês',kwh(A.surplus),kwh(B.surplus)],['Investimento',money(a.price),money(b.price)],['Custo por kWp',money(A.costPerKwp),money(B.costPerKwp)],['Economia bruta/mês',money(A.grossMonthly),money(B.grossMonthly)],['Economia líquida/ano',money(A.netAnnual),money(B.netAnnual)],['Retorno simples',years(A.payback),years(B.payback)]];
+ $('rows').replaceChildren(...rows.map(row=>{const tr=document.createElement('tr');row.forEach((v,i)=>{const el=document.createElement(i===0?'th':'td');if(i===0)el.scope='row';el.textContent=v;tr.append(el)});return tr}));
+ const diff=(A.payback??Infinity)-(B.payback??Infinity);
+ $('insight').textContent=(A.payback===null&&B.payback===null)?'Nenhuma proposta tem economia líquida positiva com os dados atuais.':(Math.abs(diff)<0.05)?'As propostas têm retorno simples semelhante.':('A proposta '+(diff<0?'A':'B')+' tem menor retorno simples estimado. Compare também garantias, qualidade, sombreamento e custos não incluídos.');
+ }catch(e){latest=null;$('export').disabled=true;$('error').textContent=e.message;$('error').hidden=false;}
+}
+function exportCSV(){
+ if(!latest)return;
+ const {common,a,b,A,B}=latest;
+ const cell=v=>v===null?'':(typeof v==='number'?String(v).replace('.',','):String(v));
+ const rows=[['Indicador','Proposta A','Proposta B'],['Consumo kWh/mês',common.consumption,common.consumption],['Valor evitado R$/kWh',common.rate,common.rate],['HSP h/dia',common.sun,common.sun],['Desempenho %',common.performance,common.performance],['Consumo não compensável kWh/mês',common.uncompensated,common.uncompensated],['Painéis',a.count,b.count],['Wp por painel',a.watts,b.watts],['Preço instalado R$',a.price,b.price],['Manutenção anual R$',a.maintenance,b.maintenance],['Potência kWp',A.kwp,B.kwp],['Geração kWh/mês',A.generation,B.generation],['Energia aproveitada kWh/mês',A.credited,B.credited],['Excedente kWh/mês',A.surplus,B.surplus],['Economia bruta R$/mês',A.grossMonthly,B.grossMonthly],['Economia líquida R$/ano',A.netAnnual,B.netAnnual],['Retorno simples anos',A.payback,B.payback]];
+ const blob=new Blob(['\uFEFF'+rows.map(r=>r.map(cell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8;'});const link=document.createElement('a');const url=URL.createObjectURL(blob);link.href=url;link.download='opensolarbr-comparacao.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('status').textContent='CSV preparado para download.';
+}
+form.addEventListener('submit',e=>{e.preventDefault();compare()});form.addEventListener('input',compare);form.addEventListener('reset',()=>setTimeout(compare,0));$('export').addEventListener('click',exportCSV);compare();
+})();
+</script>
+</body>
+</html>
